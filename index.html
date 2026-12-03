@@ -3,261 +3,228 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171326">
 
 <title>MHI2017 | Group 5 | Assignment 4</title>
 
-<script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js"></script>
-
 <style>
-
 :root {
-  --navy: #171326;
-  --blue: #873B78;
-  --background: #F8F5FA;
-  --border: #E8DCE9;
-  --text: #30253B;
-  --muted: #87778D;
+  --dark: #171326;
+  --purple: #873B78;
   --pink: #F05A9D;
   --orange: #FF9966;
   --turquoise: #54C8C2;
+  --background: #F8F5FA;
+  --text: #30253B;
+  --muted: #87778D;
+  --border: #E8DCE9;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-               Roboto, Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
   background: var(--background);
   color: var(--text);
 }
 
-/* Header */
-
 header {
-  background:
-    linear-gradient(115deg, #171326 5%, #48234D 55%, #873B78 100%);
+  background: linear-gradient(
+    115deg, #171326, #48234D, #873B78
+  );
   color: white;
-  padding: 32px 20px;
-  border-bottom: 4px solid transparent;
-  border-image: linear-gradient(
-    90deg, #F05A9D, #FF9966, #54C8C2
-  ) 1;
+  padding: 30px 20px;
+  border-bottom: 4px solid var(--pink);
 }
 
 .header-content {
-  max-width: 1200px;
+  max-width: 950px;
   margin: auto;
 }
 
 .eyebrow {
+  color: var(--orange);
   font-size: 12px;
   letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #FF9966;
-  margin-bottom: 9px;
+  font-weight: 700;
+  margin-bottom: 8px;
 }
 
-header h1 {
-  font-size: clamp(22px, 4vw, 34px);
+h1 {
+  font-size: clamp(24px, 5vw, 34px);
   margin: 0;
-  font-weight: 700;
-  letter-spacing: -0.5px;
 }
 
 header p {
   color: #E8D8E9;
-  margin: 9px 0 0;
   font-size: 14px;
+  margin-bottom: 0;
 }
-
-/* Main content */
 
 main {
-  max-width: 1200px;
-  margin: 32px auto;
-  padding: 0 20px;
+  max-width: 950px;
+  margin: 35px auto;
+  padding: 0 18px;
 }
 
-.section-heading {
+.section {
+  margin-bottom: 30px;
+}
+
+.section h2 {
   font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 12px;
-  color: var(--navy);
   border-left: 3px solid var(--pink);
   padding-left: 10px;
+  margin-bottom: 13px;
 }
 
-.selector-group {
-  margin-bottom: 24px;
-}
-
-.buttons {
+.grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-
-.tab {
-  background: white;
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 14px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  transition: all 0.2s ease;
-}
-
-.tab:hover {
-  border-color: var(--pink);
-  color: #B83D79;
-  transform: translateY(-1px);
-}
-
-.tab.active {
-  background: linear-gradient(110deg, #873B78, #D94F91);
-  color: white;
-  border-color: #D94F91;
-  box-shadow: 0 3px 12px rgba(217, 79, 145, 0.2);
-}
-
-/* Diagram viewer */
-
-.viewer-card {
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 5px 20px rgba(45, 25, 55, 0.06);
-}
-
-.viewer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  grid-template-columns: repeat(2, 1fr);
   gap: 12px;
-  padding: 17px 20px;
-  border-bottom: 1px solid var(--border);
-  flex-wrap: wrap;
-  background: #FFFCFF;
 }
 
-.viewer-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.viewer-subtitle {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.controls {
-  display: flex;
-  gap: 7px;
-}
-
-.controls button {
+.diagram-button {
   background: white;
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 8px 12px;
+  border-radius: 10px;
+  padding: 18px;
+  text-align: left;
   cursor: pointer;
   color: var(--text);
-  font-size: 13px;
+  transition: 0.2s;
 }
 
-.controls button:hover {
-  background: #FFF0F6;
+.diagram-button:hover {
   border-color: var(--pink);
-  color: #B83D79;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(135,59,120,0.1);
 }
 
-#diagram {
-  width: 100%;
-  height: 70vh;
-  min-height: 400px;
-  background: white;
-  overflow: hidden;
-  position: relative;
+.diagram-button strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 5px;
 }
 
-#diagram svg {
-  width: 100%;
-  height: 100%;
-}
-
-.loading {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: var(--muted);
-  font-size: 14px;
-  padding: 20px;
-  text-align: center;
-}
-
-.viewer-footer {
-  border-top: 1px solid var(--border);
-  padding: 12px 20px;
-  color: var(--muted);
+.diagram-button span {
   font-size: 12px;
-  text-align: center;
-  background: #FFFCFF;
+  color: var(--muted);
+}
+
+.diagram-button .arrow {
+  float: right;
+  color: var(--pink);
+  font-size: 18px;
+}
+
+.note {
+  background: #F3EAF3;
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 9px;
+  font-size: 13px;
+  color: #65536C;
+  line-height: 1.6;
 }
 
 footer {
   text-align: center;
-  color: var(--muted);
+  padding: 25px;
   font-size: 12px;
-  padding: 25px 15px;
+  color: var(--muted);
 }
 
-/* Mobile */
+/* Fullscreen image viewer */
 
-@media (max-width: 650px) {
-  header {
-    padding: 25px 18px;
+#viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #171326;
+  flex-direction: column;
+}
+
+#viewer.open {
+  display: flex;
+}
+
+.viewer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: #24192F;
+  color: white;
+  flex-shrink: 0;
+}
+
+#viewerTitle {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.close-button {
+  border: 0;
+  background: var(--pink);
+  color: white;
+  padding: 9px 15px;
+  border-radius: 7px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.image-area {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+#diagramImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+#viewerHint {
+  padding: 12px;
+  text-align: center;
+  color: #E8D8E9;
+  background: #24192F;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 500px) {
+  header { padding: 24px 18px; }
+  main { margin: 25px auto; }
+
+  .grid {
+    grid-template-columns: 1fr;
   }
 
-  main {
-    margin: 22px auto;
-    padding: 0 12px;
+  .diagram-button {
+    padding: 17px;
   }
 
-  .buttons {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .tab {
-    padding: 13px 8px;
+  #viewerTitle {
     font-size: 13px;
   }
 
-  .viewer-header {
-    padding: 14px;
-  }
-
-  .viewer-title {
-    font-size: 15px;
-  }
-
-  #diagram {
-    height: 65vh;
-    min-height: 350px;
-  }
-
-  .controls button {
-    padding: 9px 10px;
+  .close-button {
+    padding: 8px 12px;
   }
 }
 </style>
@@ -267,75 +234,60 @@ footer {
 
 <header>
   <div class="header-content">
-    <div class="eyebrow">MHI2017 · Group 5</div>
+    <div class="eyebrow">MHI2017 · GROUP 5</div>
     <h1>Assignment 4 Artifacts</h1>
-    <p>BPMN | Stock and Flow</p>
+    <p>Patient Flow Analysis | Process Modelling & Systems Thinking</p>
   </div>
 </header>
 
 <main>
 
-  <div class="selector-group">
-    <div class="section-heading">BPMN Models</div>
-    <div class="buttons">
+  <section class="section">
+    <h2>BPMN Process Models</h2>
 
-      <button class="tab active"
-        onclick="loadDiagram('CurrentState.svg', this, 'Current State BPMN')">
-        Current State
+    <div class="grid">
+      <button class="diagram-button"
+        onclick="openDiagram('CurrentState.svg', 'Current State BPMN')">
+        <span class="arrow">↗</span>
+        <strong>Current State</strong>
+        <span>Existing patient flow process</span>
       </button>
 
-      <button class="tab"
-        onclick="loadDiagram('FutureState.svg', this, 'Future State BPMN')">
-        Future State
+      <button class="diagram-button"
+        onclick="openDiagram('FutureState.svg', 'Future State BPMN')">
+        <span class="arrow">↗</span>
+        <strong>Future State</strong>
+        <span>Proposed patient flow process</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Stock & Flow Models</h2>
+
+    <div class="grid">
+      <button class="diagram-button"
+        onclick="openDiagram('StockFlowCurrent.svg', 'Current State Stock & Flow')">
+        <span class="arrow">↗</span>
+        <strong>Current State</strong>
+        <span>Existing system dynamics model</span>
       </button>
 
-    </div>
-  </div>
-
-  <div class="selector-group">
-    <div class="section-heading">Stock & Flow Models</div>
-    <div class="buttons">
-
-      <button class="tab"
-        onclick="loadDiagram('StockFlowCurrent.svg', this, 'Current State Stock & Flow')">
-        Current State
+      <button class="diagram-button"
+        onclick="openDiagram('StockFlowFuture.svg', 'Future State Stock & Flow')">
+        <span class="arrow">↗</span>
+        <strong>Future State</strong>
+        <span>Proposed system dynamics model</span>
       </button>
-
-      <button class="tab"
-        onclick="loadDiagram('StockFlowFuture.svg', this, 'Future State Stock & Flow')">
-        Future State
-      </button>
-
     </div>
-  </div>
+  </section>
 
-  <div class="viewer-card">
-
-    <div class="viewer-header">
-      <div>
-        <div class="viewer-title" id="diagramTitle">
-          Current State BPMN
-        </div>
-        <div class="viewer-subtitle" id="diagramSubtitle">
-          Existing patient flow process
-        </div>
-      </div>
-
-      <div class="controls">
-        <button onclick="zoomIn()" aria-label="Zoom in">＋</button>
-        <button onclick="zoomOut()" aria-label="Zoom out">－</button>
-        <button onclick="resetZoom()">Reset</button>
-      </div>
-    </div>
-
-    <div id="diagram">
-      <div class="loading">Loading diagram...</div>
-    </div>
-
-    <div class="viewer-footer">
-      Pinch to zoom · Drag to pan · Use controls to navigate
-    </div>
-
+  <div class="note">
+    <strong>Viewing instructions:</strong>
+    Select a diagram to open it in full screen.
+    On your phone, pinch to zoom and drag to explore
+    the diagram. Rotate your phone to landscape for
+    a wider viewing area.
   </div>
 
 </main>
@@ -344,144 +296,73 @@ footer {
   MHI2017 · Group 5 · Assignment 4
 </footer>
 
+<!-- Fullscreen Viewer -->
+
+<div id="viewer">
+
+  <div class="viewer-top">
+    <div id="viewerTitle">Diagram</div>
+    <button class="close-button" onclick="closeDiagram()">
+      ✕ Close
+    </button>
+  </div>
+
+  <div class="image-area">
+    <img id="diagramImage" alt="BPMN diagram">
+  </div>
+
+  <div id="viewerHint">
+    Pinch to zoom · Drag to pan · Rotate for better viewing
+  </div>
+
+</div>
+
 <script>
 
-let viewer = null;
-let currentRequest = 0;
+function openDiagram(filename, title) {
 
-async function loadDiagram(filename, button, title, subtitle) {
+  const viewer = document.getElementById('viewer');
+  const image = document.getElementById('diagramImage');
 
-  const requestId = ++currentRequest;
+  document.getElementById('viewerTitle').textContent = title;
 
-  // Update selected button
-  document.querySelectorAll('.tab').forEach(tab => {
-    tab.classList.remove('active');
-  });
+  image.src = 'diagrams/' + filename;
 
-  button.classList.add('active');
+  image.onload = () => {
+    document.getElementById('viewerHint').textContent =
+      'Pinch to zoom · Drag to pan · Rotate for better viewing';
+  };
 
-  // Update title
-  document.getElementById('diagramTitle').textContent = title;
-  document.getElementById('diagramSubtitle').textContent = subtitle;
+  image.onerror = () => {
+    document.getElementById('viewerHint').textContent =
+      'Unable to load diagram. Please check the filename.';
+  };
 
-  const container = document.getElementById('diagram');
+  viewer.classList.add('open');
+  document.body.style.overflow = 'hidden';
 
-  if (viewer) {
-    viewer.destroy();
-    viewer = null;
-  }
+  history.pushState({viewer: true}, '');
+}
 
-  container.innerHTML =
-    '<div class="loading">Loading diagram...</div>';
+function closeDiagram() {
 
-  try {
+  document.getElementById('viewer').classList.remove('open');
+  document.body.style.overflow = '';
 
-    const response = await fetch('diagrams/' + filename);
-
-    if (!response.ok) {
-      throw new Error('File not found: ' + filename);
-    }
-
-    const svgText = await response.text();
-
-    // Prevent an older request from replacing a newer selection
-    if (requestId !== currentRequest) return;
-
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(svgText, 'image/svg+xml');
-
-    if (doc.querySelector('parsererror')) {
-      throw new Error('Invalid SVG file');
-    }
-
-    const svg = doc.documentElement;
-
-    if (svg.tagName.toLowerCase() !== 'svg') {
-      throw new Error('The file does not contain an SVG diagram');
-    }
-
-    // Add responsive dimensions
-    svg.removeAttribute('width');
-    svg.removeAttribute('height');
-    svg.style.width = '100%';
-    svg.style.height = '100%';
-
-    container.innerHTML = '';
-    container.appendChild(document.importNode(svg, true));
-
-    const svgElement = container.querySelector('svg');
-
-    viewer = svgPanZoom(svgElement, {
-      zoomEnabled: true,
-      controlIconsEnabled: false,
-      fit: true,
-      center: true,
-      minZoom: 0.2,
-      maxZoom: 30,
-      zoomScaleSensitivity: 0.4,
-      mouseWheelZoomEnabled: true,
-      dblClickZoomEnabled: true
-    });
-
-    // Refit when the viewer is resized
-    setTimeout(() => {
-      if (viewer && requestId === currentRequest) {
-        viewer.resize();
-        viewer.fit();
-        viewer.center();
-      }
-    }, 100);
-
-  } catch (error) {
-
-    if (requestId !== currentRequest) return;
-
-    container.innerHTML = `
-      <div class="loading">
-        Unable to load ${filename}.<br>
-        Please check that the SVG exists in the diagrams folder.
-      </div>
-    `;
-
-    console.error(error);
+  if (history.state && history.state.viewer) {
+    history.back();
   }
 }
 
-function zoomIn() {
-  if (viewer) viewer.zoomIn();
-}
+window.addEventListener('popstate', () => {
+  document.getElementById('viewer').classList.remove('open');
+  document.body.style.overflow = '';
+});
 
-function zoomOut() {
-  if (viewer) viewer.zoomOut();
-}
-
-function resetZoom() {
-  if (viewer) {
-    viewer.resetZoom();
-    viewer.fit();
-    viewer.center();
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeDiagram();
   }
-}
-
-function fullscreen() {
-  const element = document.querySelector('.viewer-card');
-
-  if (!document.fullscreenElement) {
-    element.requestFullscreen?.();
-  } else {
-    document.exitFullscreen?.();
-  }
-}
-
-// Load initial diagram
-window.addEventListener('load', () => {
-  const firstButton = document.querySelector('.tab');
-  loadDiagram(
-    'CurrentState.svg',
-    firstButton,
-    'Current State BPMN',
-    'Existing patient flow process'
-  );
 });
 
 </script>
