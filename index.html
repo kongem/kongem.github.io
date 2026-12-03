@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Flow BPMN Viewer</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f5f7;
+      color: #222;
+    }
+
+    header {
+      padding: 16px;
+      background: #172554;
+      color: white;
+      text-align: center;
+    }
+
+    header h2 { margin: 0 0 5px; }
+    header p { margin: 0; font-size: 13px; }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      background: white;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #1e40af;
+      color: white;
+      font-size: 15px;
+    }
+
+    #diagram {
+      height: calc(100dvh - 130px);
+      width: 100%;
+      overflow: hidden;
+      background: white;
+    }
+
+    #diagram svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    #status {
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Patient Flow BPMN</h2>
+  <p>Interactive Workflow Diagram</p>
+</header>
+
+<div class="controls">
+  <button onclick="zoomIn()">＋ Zoom In</button>
+  <button onclick="zoomOut()">－ Zoom Out</button>
+  <button onclick="resetZoom()">Reset</button>
+</div>
+
+<div id="diagram">
+  <div id="status">Loading diagram...</div>
+</div>
+
+<script>
+  let viewer;
+
+  fetch('diagrams/patient-flow.svg')
+    .then(response => {
+      if (!response.ok) throw new Error('SVG not found');
+      return response.text();
+    })
+    .then(svg => {
+      const container = document.getElementById('diagram');
+      container.innerHTML = svg;
+
+      const svgElement = container.querySelector('svg');
+
+      viewer = svgPanZoom(svgElement, {
+        zoomEnabled: true,
+        controlIconsEnabled: false,
+        fit: true,
+        center: true,
+        minZoom: 0.2,
+        maxZoom: 30,
+        zoomScaleSensitivity: 0.4,
+        mouseWheelZoomEnabled: true
+      });
+    })
+    .catch(() => {
+      document.getElementById('diagram').innerHTML =
+        '<div id="status">Unable to load diagram. Check your SVG filename.</div>';
+    });
+
+  function zoomIn() {
+    if (viewer) viewer.zoomIn();
+  }
+
+  function zoomOut() {
+    if (viewer) viewer.zoomOut();
+  }
+
+  function resetZoom() {
+    if (viewer) {
+      viewer.resetZoom();
+      viewer.fit();
+      viewer.center();
+    }
+  }
+</script>
+
+</body>
+</html>
