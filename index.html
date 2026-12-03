@@ -2,130 +2,489 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Patient Flow BPMN Viewer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js"></script>
+<title>MHI2017 | Group 5 | Assignment 4</title>
 
-  <style>
-    * { box-sizing: border-box; }
+<script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.2/dist/svg-pan-zoom.min.js"></script>
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f5f7;
-      color: #222;
-    }
+<style>
 
-    header {
-      padding: 16px;
-      background: #172554;
-      color: white;
-      text-align: center;
-    }
+:root {
+  --navy: #171326;
+  --blue: #873B78;
+  --background: #F8F5FA;
+  --border: #E8DCE9;
+  --text: #30253B;
+  --muted: #87778D;
+  --pink: #F05A9D;
+  --orange: #FF9966;
+  --turquoise: #54C8C2;
+}
 
-    header h2 { margin: 0 0 5px; }
-    header p { margin: 0; font-size: 13px; }
+* {
+  box-sizing: border-box;
+}
 
-    .controls {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      padding: 12px;
-      background: white;
-    }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+               Roboto, Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
 
-    button {
-      padding: 10px 18px;
-      border: 0;
-      border-radius: 8px;
-      background: #1e40af;
-      color: white;
-      font-size: 15px;
-    }
+/* Header */
 
-    #diagram {
-      height: calc(100dvh - 130px);
-      width: 100%;
-      overflow: hidden;
-      background: white;
-    }
+header {
+  background:
+    linear-gradient(115deg, #171326 5%, #48234D 55%, #873B78 100%);
+  color: white;
+  padding: 32px 20px;
+  border-bottom: 4px solid transparent;
+  border-image: linear-gradient(
+    90deg, #F05A9D, #FF9966, #54C8C2
+  ) 1;
+}
 
-    #diagram svg {
-      width: 100%;
-      height: 100%;
-    }
+.header-content {
+  max-width: 1200px;
+  margin: auto;
+}
 
-    #status {
-      text-align: center;
-      padding: 20px;
-    }
-  </style>
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #FF9966;
+  margin-bottom: 9px;
+}
+
+header h1 {
+  font-size: clamp(22px, 4vw, 34px);
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+header p {
+  color: #E8D8E9;
+  margin: 9px 0 0;
+  font-size: 14px;
+}
+
+/* Main content */
+
+main {
+  max-width: 1200px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.section-heading {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--navy);
+  border-left: 3px solid var(--pink);
+  padding-left: 10px;
+}
+
+.selector-group {
+  margin-bottom: 24px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.tab {
+  background: white;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 14px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.tab:hover {
+  border-color: var(--pink);
+  color: #B83D79;
+  transform: translateY(-1px);
+}
+
+.tab.active {
+  background: linear-gradient(110deg, #873B78, #D94F91);
+  color: white;
+  border-color: #D94F91;
+  box-shadow: 0 3px 12px rgba(217, 79, 145, 0.2);
+}
+
+/* Diagram viewer */
+
+.viewer-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(45, 25, 55, 0.06);
+}
+
+.viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  background: #FFFCFF;
+}
+
+.viewer-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.viewer-subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.controls {
+  display: flex;
+  gap: 7px;
+}
+
+.controls button {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.controls button:hover {
+  background: #FFF0F6;
+  border-color: var(--pink);
+  color: #B83D79;
+}
+
+#diagram {
+  width: 100%;
+  height: 70vh;
+  min-height: 400px;
+  background: white;
+  overflow: hidden;
+  position: relative;
+}
+
+#diagram svg {
+  width: 100%;
+  height: 100%;
+}
+
+.loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--muted);
+  font-size: 14px;
+  padding: 20px;
+  text-align: center;
+}
+
+.viewer-footer {
+  border-top: 1px solid var(--border);
+  padding: 12px 20px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  background: #FFFCFF;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 25px 15px;
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  header {
+    padding: 25px 18px;
+  }
+
+  main {
+    margin: 22px auto;
+    padding: 0 12px;
+  }
+
+  .buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tab {
+    padding: 13px 8px;
+    font-size: 13px;
+  }
+
+  .viewer-header {
+    padding: 14px;
+  }
+
+  .viewer-title {
+    font-size: 15px;
+  }
+
+  #diagram {
+    height: 65vh;
+    min-height: 350px;
+  }
+
+  .controls button {
+    padding: 9px 10px;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <h2>Patient Flow BPMN</h2>
-  <p>Interactive Workflow Diagram</p>
+  <div class="header-content">
+    <div class="eyebrow">MHI2017 · Group 5</div>
+    <h1>Assignment 4 Artifacts</h1>
+    <p>BPMN | Stock and Flow</p>
+  </div>
 </header>
 
-<div class="controls">
-  <button onclick="zoomIn()">＋ Zoom In</button>
-  <button onclick="zoomOut()">－ Zoom Out</button>
-  <button onclick="resetZoom()">Reset</button>
-</div>
+<main>
 
-<div id="diagram">
-  <div id="status">Loading diagram...</div>
-</div>
+  <div class="selector-group">
+    <div class="section-heading">BPMN Models</div>
+    <div class="buttons">
+
+      <button class="tab active"
+        onclick="loadDiagram('CurrentState.svg', this, 'Current State BPMN', 'Existing patient flow process')">
+        Current State
+      </button>
+
+      <button class="tab"
+        onclick="loadDiagram('FutureState.svg', this, 'Future State BPMN', 'Proposed patient flow process')">
+        Future State
+      </button>
+
+    </div>
+  </div>
+
+  <div class="selector-group">
+    <div class="section-heading">Stock & Flow Models</div>
+    <div class="buttons">
+
+      <button class="tab"
+        onclick="loadDiagram('StockFlowCurrent.svg', this, 'Current State Stock & Flow', 'Existing system dynamics model')">
+        Current State
+      </button>
+
+      <button class="tab"
+        onclick="loadDiagram('StockFlowFuture.svg', this, 'Future State Stock & Flow', 'Proposed system dynamics model')">
+        Future State
+      </button>
+
+    </div>
+  </div>
+
+  <div class="viewer-card">
+
+    <div class="viewer-header">
+      <div>
+        <div class="viewer-title" id="diagramTitle">
+          Current State BPMN
+        </div>
+        <div class="viewer-subtitle" id="diagramSubtitle">
+          Existing patient flow process
+        </div>
+      </div>
+
+      <div class="controls">
+        <button onclick="zoomIn()" aria-label="Zoom in">＋</button>
+        <button onclick="zoomOut()" aria-label="Zoom out">－</button>
+        <button onclick="resetZoom()">Reset</button>
+        <button onclick="fullscreen()">⛶</button>
+      </div>
+    </div>
+
+    <div id="diagram">
+      <div class="loading">Loading diagram...</div>
+    </div>
+
+    <div class="viewer-footer">
+      Pinch to zoom · Drag to pan · Use controls to navigate
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  MHI2017 · Group 5 · Assignment 4
+</footer>
 
 <script>
-  let viewer;
 
-  fetch('diagrams/CurrentState.svg')
-    .then(response => {
-      if (!response.ok) throw new Error('SVG not found');
-      return response.text();
-    })
-    .then(svg => {
-      const container = document.getElementById('diagram');
-      container.innerHTML = svg;
+let viewer = null;
+let currentRequest = 0;
 
-      const svgElement = container.querySelector('svg');
+async function loadDiagram(filename, button, title, subtitle) {
 
-      viewer = svgPanZoom(svgElement, {
-        zoomEnabled: true,
-        controlIconsEnabled: false,
-        fit: true,
-        center: true,
-        minZoom: 0.2,
-        maxZoom: 30,
-        zoomScaleSensitivity: 0.4,
-        mouseWheelZoomEnabled: true
-      });
-    })
-    .catch(() => {
-      document.getElementById('diagram').innerHTML =
-        '<div id="status">Unable to load diagram. Check your SVG filename.</div>';
+  const requestId = ++currentRequest;
+
+  // Update selected button
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.classList.remove('active');
+  });
+
+  button.classList.add('active');
+
+  // Update title
+  document.getElementById('diagramTitle').textContent = title;
+  document.getElementById('diagramSubtitle').textContent = subtitle;
+
+  const container = document.getElementById('diagram');
+
+  if (viewer) {
+    viewer.destroy();
+    viewer = null;
+  }
+
+  container.innerHTML =
+    '<div class="loading">Loading diagram...</div>';
+
+  try {
+
+    const response = await fetch('diagrams/' + filename);
+
+    if (!response.ok) {
+      throw new Error('File not found: ' + filename);
+    }
+
+    const svgText = await response.text();
+
+    // Prevent an older request from replacing a newer selection
+    if (requestId !== currentRequest) return;
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(svgText, 'image/svg+xml');
+
+    if (doc.querySelector('parsererror')) {
+      throw new Error('Invalid SVG file');
+    }
+
+    const svg = doc.documentElement;
+
+    if (svg.tagName.toLowerCase() !== 'svg') {
+      throw new Error('The file does not contain an SVG diagram');
+    }
+
+    // Add responsive dimensions
+    svg.removeAttribute('width');
+    svg.removeAttribute('height');
+    svg.style.width = '100%';
+    svg.style.height = '100%';
+
+    container.innerHTML = '';
+    container.appendChild(document.importNode(svg, true));
+
+    const svgElement = container.querySelector('svg');
+
+    viewer = svgPanZoom(svgElement, {
+      zoomEnabled: true,
+      controlIconsEnabled: false,
+      fit: true,
+      center: true,
+      minZoom: 0.2,
+      maxZoom: 30,
+      zoomScaleSensitivity: 0.4,
+      mouseWheelZoomEnabled: true,
+      dblClickZoomEnabled: true
     });
 
-  function zoomIn() {
-    if (viewer) viewer.zoomIn();
-  }
+    // Refit when the viewer is resized
+    setTimeout(() => {
+      if (viewer && requestId === currentRequest) {
+        viewer.resize();
+        viewer.fit();
+        viewer.center();
+      }
+    }, 100);
 
-  function zoomOut() {
-    if (viewer) viewer.zoomOut();
-  }
+  } catch (error) {
 
-  function resetZoom() {
-    if (viewer) {
-      viewer.resetZoom();
-      viewer.fit();
-      viewer.center();
-    }
+    if (requestId !== currentRequest) return;
+
+    container.innerHTML = `
+      <div class="loading">
+        Unable to load ${filename}.<br>
+        Please check that the SVG exists in the diagrams folder.
+      </div>
+    `;
+
+    console.error(error);
   }
+}
+
+function zoomIn() {
+  if (viewer) viewer.zoomIn();
+}
+
+function zoomOut() {
+  if (viewer) viewer.zoomOut();
+}
+
+function resetZoom() {
+  if (viewer) {
+    viewer.resetZoom();
+    viewer.fit();
+    viewer.center();
+  }
+}
+
+function fullscreen() {
+  const element = document.querySelector('.viewer-card');
+
+  if (!document.fullscreenElement) {
+    element.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
+}
+
+// Load initial diagram
+window.addEventListener('load', () => {
+  const firstButton = document.querySelector('.tab');
+  loadDiagram(
+    'CurrentState.svg',
+    firstButton,
+    'Current State BPMN',
+    'Existing patient flow process'
+  );
+});
+
 </script>
 
 </body>
