@@ -84,7 +84,7 @@
 <script>
   let viewer;
 
-  fetch('diagrams/patient-flow.svg')
+  fetch('diagrams/currentstate.svg')
     .then(response => {
       if (!response.ok) throw new Error('SVG not found');
       return response.text();
